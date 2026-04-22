@@ -5,7 +5,7 @@ import {
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
-import bcrypt from 'node_modules/bcryptjs';
+import bcrypt from 'bcryptjs';
 import { MailService } from 'src/mail/mail.service';
 import { Genero } from 'src/users/genero/entity/genero.entity';
 import { Perfil } from 'src/users/perfil/entity/perfil.entity';

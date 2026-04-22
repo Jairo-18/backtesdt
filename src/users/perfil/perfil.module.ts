@@ -4,6 +4,6 @@ import { PerfilService } from './perfil.service';
 
 @Module({
   controllers: [PerfilController],
-  providers: [PerfilService]
+  providers: [PerfilService],
 })
 export class PerfilModule {}

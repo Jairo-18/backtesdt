@@ -5,7 +5,6 @@ import { Rol } from './entity/rol.entity';
 import { CreateRolDto } from './dto/create-rol.dto';
 import { UpdateRolDto } from './dto/update-rol.dto';
 
-
 @Injectable()
 export class RolService {
   constructor(
@@ -15,7 +14,9 @@ export class RolService {
 
   // Crear rol
   async create(createRolDto: CreateRolDto) {
-    const exists = await this.rolRepository.findOne({ where: { nombre: createRolDto.nombre } });
+    const exists = await this.rolRepository.findOne({
+      where: { nombre: createRolDto.nombre },
+    });
     if (exists) return { message: `El rol "${createRolDto.nombre}" ya existe` };
     const rol = this.rolRepository.create(createRolDto);
     await this.rolRepository.save(rol);
@@ -26,7 +27,7 @@ export class RolService {
   async findAll() {
     const roles = await this.rolRepository.find({ relations: ['users'] });
     if (roles.length === 0) return { message: 'No se encontraron roles' };
-    
+
     return this.rolRepository.find({ relations: ['users'] });
   }
 

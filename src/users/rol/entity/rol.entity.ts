@@ -1,7 +1,6 @@
 import { User } from 'src/users/user/entity/user.entity';
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 
-
 @Entity('rol')
 export class Rol {
   @PrimaryGeneratedColumn()

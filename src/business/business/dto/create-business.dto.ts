@@ -112,7 +112,7 @@ export class CreateBusinessDto {
   @IsUrl()
   facebookUrl?: string;
 
-    @ApiPropertyOptional({
+  @ApiPropertyOptional({
     description: 'URL del perfil de X (anteriormente Twitter)',
     example: 'https://x.com/ecoburger',
   })
@@ -131,7 +131,6 @@ export class CreateBusinessDto {
   @IsOptional()
   @IsObject()
   schedule?: Record<string, string>;
-
 
   @ApiProperty({
     description: 'ID de la categoría a la que pertenece',

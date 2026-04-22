@@ -20,7 +20,6 @@ import { UpdateGeneroDto } from './dto/Update-genero.dto';
 import { PaginationDto } from 'src/common/dto/pagination.dto';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 
-
 @ApiTags('generos')
 @Controller('genero')
 export class GeneroController {
@@ -39,9 +38,12 @@ export class GeneroController {
   @Get()
   //@Roles('admin', 'usuario')
   @ApiOperation({ summary: 'Obtener una lista paginada de géneros' })
-  @ApiResponse({ status: 200, description: 'Lista de géneros obtenida exitosamente.' })
+  @ApiResponse({
+    status: 200,
+    description: 'Lista de géneros obtenida exitosamente.',
+  })
   @ApiResponse({ status: 400, description: 'Error al obtener los géneros.' })
-  findAll(@Query(new ValidationPipe()) paginationDto: PaginationDto,) {
+  findAll(@Query(new ValidationPipe()) paginationDto: PaginationDto) {
     return this.generoService.findAll(paginationDto);
   }
 

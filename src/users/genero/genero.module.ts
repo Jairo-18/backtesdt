@@ -6,8 +6,8 @@ import { Genero } from './entity/genero.entity';
 import { Perfil } from '../perfil/entity/perfil.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Genero,Perfil])],
+  imports: [TypeOrmModule.forFeature([Genero, Perfil])],
   controllers: [GeneroController],
-  providers: [GeneroService]
+  providers: [GeneroService],
 })
 export class GeneroModule {}

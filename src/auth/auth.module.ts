@@ -27,8 +27,9 @@ import { JwtStrategy } from './strategies/jwt.strategy';
           'fallback_secret_key_123456789',
         signOptions: { expiresIn: '30m' },
       }),
-    }),],
+    }),
+  ],
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy]
+  providers: [AuthService, JwtStrategy],
 })
 export class AuthModule {}

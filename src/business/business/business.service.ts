@@ -115,7 +115,7 @@ export class BusinessService {
     });
 
     if (!business) throw new NotFoundException('Negocio no encontrado');
-    
+
     if (roleName !== 'admin' && business.user.id_usuario !== user.id_usuario) {
       throw new ForbiddenException(
         'No tienes permiso para editar este negocio. Solo el propietario o un administrador pueden hacerlo.',
@@ -124,7 +124,7 @@ export class BusinessService {
 
     // Si un owner edita su negocio, lo pasamos a estado pendiente para que el admin lo vuelva a revisar
     //if (roleName === 'owner') {
-      //business.status = BusinessStatus.PENDING;
+    //business.status = BusinessStatus.PENDING;
     //}
     //verificar si se esta actualizando la categoria o los tags, si es asi, validar que existan
     const { categoryId, tagIds, ...businessData } = updateBusinessDto as any;
@@ -145,7 +145,6 @@ export class BusinessService {
 
     Object.assign(business, businessData);
     return await this.businessRepository.save(business);
-
   }
 
   async remove(id: number, user: any) {
@@ -169,7 +168,9 @@ export class BusinessService {
   }
 
   async changeStatus(id: number, status: BusinessStatus) {
-    const business = await this.businessRepository.findOneBy({ id_business: id });
+    const business = await this.businessRepository.findOneBy({
+      id_business: id,
+    });
     if (!business) throw new NotFoundException('Negocio no encontrado');
 
     if (!Object.values(BusinessStatus).includes(status)) {

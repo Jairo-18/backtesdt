@@ -15,7 +15,13 @@ import { UpdateBusinessDto } from './dto/update-business.dto';
 import { JwtAuthGuard } from 'src/auth/jwt-auth/jwt-auth.guard';
 import { RolesGuard } from 'src/auth/jwt-auth/roles.guard';
 import { Roles } from 'src/auth/decorator/roles.decorator';
-import { ApiTags, ApiOperation, ApiBearerAuth, ApiResponse, ApiBody } from '@nestjs/swagger';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiBearerAuth,
+  ApiResponse,
+  ApiBody,
+} from '@nestjs/swagger';
 import { BusinessStatus } from './entity/business.entity';
 import { CurrentUser } from 'src/auth/decorator/user.decorator';
 
@@ -50,7 +56,10 @@ export class BusinessController {
   @Roles('owner', 'admin')
   @ApiOperation({ summary: 'Listar negocios para gestionar (Owner/Admin)' })
   @ApiResponse({ status: 200, description: 'Lista de negocios para gestionar' })
-  @ApiResponse({ status: 403, description: 'Prohibido. Requiere rol de owner o admin.' })
+  @ApiResponse({
+    status: 403,
+    description: 'Prohibido. Requiere rol de owner o admin.',
+  })
   @ApiResponse({ status: 404, description: 'No hay negocios para gestionar' })
   findForManagement(@CurrentUser() user: any) {
     return this.businessService.findForManagement(user);
@@ -59,7 +68,10 @@ export class BusinessController {
   @Post()
   @ApiBearerAuth()
   @ApiResponse({ status: 201, description: 'Negocio creado exitosamente' })
-  @ApiResponse({ status: 400, description: 'Datos inválidos para crear negocio' })
+  @ApiResponse({
+    status: 400,
+    description: 'Datos inválidos para crear negocio',
+  })
   @ApiResponse({
     status: 403,
     description: 'Prohibido. Requiere rol de owner o admin.',
@@ -77,8 +89,14 @@ export class BusinessController {
   @Patch(':id')
   @ApiBearerAuth()
   @ApiResponse({ status: 200, description: 'Negocio actualizado exitosamente' })
-  @ApiResponse({ status: 400, description: 'Datos inválidos para actualizar negocio' })
-  @ApiResponse({  status: 403, description: 'Prohibido. Requiere rol de owner o admin.' })
+  @ApiResponse({
+    status: 400,
+    description: 'Datos inválidos para actualizar negocio',
+  })
+  @ApiResponse({
+    status: 403,
+    description: 'Prohibido. Requiere rol de owner o admin.',
+  })
   @ApiResponse({ status: 404, description: 'Negocio no encontrado' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('owner', 'admin')
@@ -94,7 +112,10 @@ export class BusinessController {
   @Delete(':id')
   @ApiBearerAuth()
   @ApiResponse({ status: 200, description: 'Negocio eliminado exitosamente' })
-  @ApiResponse({ status: 403, description: 'Prohibido. Requiere rol de owner o admin.' })
+  @ApiResponse({
+    status: 403,
+    description: 'Prohibido. Requiere rol de owner o admin.',
+  })
   @ApiResponse({ status: 404, description: 'Negocio no encontrado' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('owner', 'admin')
@@ -107,18 +128,30 @@ export class BusinessController {
 
   @Patch(':id/status')
   @ApiBearerAuth()
-  @ApiResponse({ status: 200, description: 'Estado del negocio actualizado exitosamente' })
+  @ApiResponse({
+    status: 200,
+    description: 'Estado del negocio actualizado exitosamente',
+  })
   @ApiResponse({ status: 400, description: 'Estado inválido para el negocio' })
-  @ApiResponse({ status: 403, description: 'Prohibido. Requiere rol de admin.' })
+  @ApiResponse({
+    status: 403,
+    description: 'Prohibido. Requiere rol de admin.',
+  })
   @ApiResponse({ status: 404, description: 'Negocio no encontrado' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   @ApiOperation({ summary: 'Aprobar o rechazar negocio (Solo Admin)' })
-  @ApiBody({ 
-    schema: { 
-      type: 'object', 
-      properties: { status: { type: 'string', enum: ['Active', 'Pending', 'Rejected'], example: 'Active' } } 
-    } 
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        status: {
+          type: 'string',
+          enum: ['Active', 'Pending', 'Rejected'],
+          example: 'Active',
+        },
+      },
+    },
   })
   changeStatus(
     @Param('id', ParseIntPipe) id: number,
@@ -129,18 +162,24 @@ export class BusinessController {
 
   @Patch(':id/toggle-active')
   @ApiBearerAuth()
-  @ApiResponse({ status: 200, description: 'Estado de actividad del negocio actualizado exitosamente' })
+  @ApiResponse({
+    status: 200,
+    description: 'Estado de actividad del negocio actualizado exitosamente',
+  })
   @ApiResponse({ status: 400, description: 'Valor inválido para isActive' })
-  @ApiResponse({ status: 403, description: 'Prohibido. Requiere rol de admin.' })
+  @ApiResponse({
+    status: 403,
+    description: 'Prohibido. Requiere rol de admin.',
+  })
   @ApiResponse({ status: 404, description: 'Negocio no encontrado' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   @ApiOperation({ summary: 'Banear/Desactivar un negocio (Solo Admin)' })
-  @ApiBody({ 
-    schema: { 
-      type: 'object', 
-      properties: { isActive: { type: 'boolean', example: false } } 
-    } 
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: { isActive: { type: 'boolean', example: false } },
+    },
   })
   toggleActive(
     @Param('id', ParseIntPipe) id: number,
