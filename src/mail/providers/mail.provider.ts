@@ -17,8 +17,9 @@ export class MailProvider {
     context: Record<string, any>,
   ): Promise<string> {
     const templatePath = path.join(
-      __dirname,
-      '..',
+      process.cwd(),
+      'src',
+      'mail',
       'templates',
       `${templateName}.hbs`,
     );

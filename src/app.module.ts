@@ -1,17 +1,13 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { UserModule } from './users/user/user.module';
+import { ConfigModule } from '@nestjs/config';
+import { SharedModule } from './shared/shared.module';
+import { UserModule } from './user/user.module';
 import { AuthModule } from './auth/auth.module';
-import { ConfigModule, ConfigService } from '@nestjs/config';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { RolModule } from './users/rol/rol.module';
-import { PerfilModule } from './users/perfil/perfil.module';
-import { GeneroModule } from './users/genero/genero.module';
-import { MailModule } from './mail/mail.module';
-import { BusinessModule } from './business/business/business.module';
-import { CategoryModule } from './business/category/category.module';
-import { TagsModule } from './business/tags/tags.module';
+import { BussinessModule } from './bussiness/bussiness.module';
+import { CategoryModule } from './category/category.module';
+import { GeneroModule } from './genero/genero.module';
 
 @Module({
   imports: [
@@ -19,31 +15,13 @@ import { TagsModule } from './business/tags/tags.module';
       envFilePath: '.env',
       isGlobal: true,
     }),
-    TypeOrmModule.forRootAsync({
-      useFactory: (configService: ConfigService) => ({
-        type: 'postgres',
-        host: configService.get<string>('DB_HOST'),
-        port: configService.get<number>('DB_PORT'),
-        username: configService.get<string>('DB_USERNAME'),
-        password: configService.get<string>('DB_PASSWORD'),
-        database: configService.get<string>('DB_DATABASE'),
-        entities: [__dirname + '/**/*.entity{.ts,.js}'],
-        synchronize: true,
-        logging: false,
-      }),
-      inject: [ConfigService],
-    }),
-    UserModule,
+    SharedModule.forRoot(),
     AuthModule,
-    RolModule,
-    PerfilModule,
-    GeneroModule,
-    MailModule,
-    BusinessModule,
+    UserModule,
+    BussinessModule,
     CategoryModule,
-    TagsModule,
+    GeneroModule,
   ],
-
   controllers: [AppController],
   providers: [AppService],
 })
